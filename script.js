@@ -14,23 +14,54 @@ function divide(a, b){
     return a === 0 || b === 0 ? 'Infinity' : a / b;
 }
 
-let num1;
-let num2;
-let operator;
+let firstOperant;
+let secondOperand;
+let currentOperator;
+let waitingForSecondNumber;
+let display;
 
 function operate(num1, oparator, num2){
     switch(oparator){
         case '+':
-            add(num1, num2);
-        break;
+            return add(num1, num2);
         case '-':
-            substract(num1, num2);
-        break;
+            return substract(num1, num2);
         case 'x':
-            multiply(num1, num2);
-        break;
+            return multiply(num1, num2);
         case '/':
-            divide(num1, num2);
-        break;
+            return divide(num1, num2);
     }
 }
+
+let result = document.querySelector(".result");
+
+function display(num){
+
+    result.textContent = num;
+}
+
+
+let botones = document.querySelector(".botones");
+
+botones.addEventListener('click', (event) => {
+    let target = event.target;
+
+    switch(target.id){
+        case 'sum':
+            operate(num1, '+', num2);
+        break;
+
+        case 'substract':
+            operate(num1, '-', num2);
+        break;
+
+        case 'multiply':
+            operate(num1, 'x', num2);
+        break;
+
+        case 'divide':
+            operate(num1, '/', num2);
+        break;
+    }
+})
+
